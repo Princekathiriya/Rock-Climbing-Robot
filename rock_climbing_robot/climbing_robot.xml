@@ -1,0 +1,229 @@
+<mujoco model="climbing_robot">
+
+  <!-- ── Compiler & physics options ── -->
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicit">
+    <flag contact="enable"/>
+  </option>
+
+  <!-- ── Assets: materials ── -->
+  <asset>
+    <!-- Checkerboard so the robot's upward motion is clearly visible -->
+    <texture name="grid_tex" type="2d" builtin="checker"
+             rgb1="0.85 0.85 0.82" rgb2="0.55 0.60 0.68" width="512" height="512"/>
+    <material name="copper_pcb"   rgba="0.72 0.45 0.20 1"/>
+    <material name="dark_border"  rgba="0.15 0.10 0.08 1"/>
+    <material name="green_board"  rgba="0.13 0.55 0.13 1"/>
+    <material name="black_servo"  rgba="0.10 0.10 0.10 1"/>
+    <material name="silver_alum"  rgba="0.75 0.75 0.80 1"/>
+    <material name="red_pad"      rgba="0.85 0.10 0.10 1"/>
+    <material name="wall_mat"     texture="grid_tex" texrepeat="8 8" texuniform="true"/>
+    <!-- Climbing-gym rock-hold colours -->
+    <material name="rock_red"     rgba="0.85 0.20 0.20 1"/>
+    <material name="rock_blue"    rgba="0.20 0.45 0.85 1"/>
+    <material name="rock_yellow"  rgba="0.95 0.80 0.20 1"/>
+    <material name="rock_green"   rgba="0.30 0.75 0.35 1"/>
+    <material name="rock_purple"  rgba="0.60 0.30 0.75 1"/>
+  </asset>
+
+  <!-- ── World ── -->
+  <worldbody>
+
+    <!-- Floor -->
+    <geom name="floor" type="plane" size="3 3 0.1" pos="0 0 0"
+          rgba="0.4 0.4 0.4 1" friction="1.0 0.005 0.0001"/>
+
+    <!-- 2-metre vertical climbing wall (face at x = 0.28 m) with rock holds -->
+    <body name="wall" pos="0.33 0 1.0">
+      <geom name="wall_geom" type="box" size="0.05 1.0 1.0"
+            material="wall_mat" friction="3.0 0.005 0.0001" contype="1" conaffinity="1"/>
+<!-- 4 starter + 48 sparse random holds + 10 decoratives = 62 total -->
+      <geom name="hold_0" type="sphere" size="0.0482" pos="-0.0118 0.06 -0.695" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_1" type="sphere" size="0.0465" pos="-0.0135 -0.06 -0.695" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_2" type="sphere" size="0.0515" pos="-0.0085 0.06 -0.865" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_3" type="sphere" size="0.0457" pos="-0.0143 -0.06 -0.865" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_4" type="sphere" size="0.0409" pos="-0.0191 0.0108 -0.7725" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_5" type="sphere" size="0.0465" pos="-0.0135 0.0022 -0.8151" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_6" type="sphere" size="0.0464" pos="-0.0136 -0.129 -0.8082" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_7" type="sphere" size="0.0433" pos="-0.0167 0.0981 -0.6739" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_8" type="sphere" size="0.0487" pos="-0.0113 0.0382 -0.5668" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_9" type="sphere" size="0.0407" pos="-0.0193 -0.031 -0.5631" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_10" type="sphere" size="0.0422" pos="-0.0178 0.1075 -0.5224" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_11" type="sphere" size="0.0522" pos="-0.0078 -0.1147 -0.5199" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_12" type="sphere" size="0.0496" pos="-0.0104 -0.0958 -0.4844" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_13" type="sphere" size="0.0409" pos="-0.0191 -0.0383 -0.3588" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_14" type="sphere" size="0.0502" pos="-0.0098 -0.1321 -0.4032" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_15" type="sphere" size="0.0488" pos="-0.0112 -0.0217 -0.3892" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_16" type="sphere" size="0.0519" pos="-0.0081 -0.014 -0.261" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_17" type="sphere" size="0.0486" pos="-0.0114 0.0597 -0.2683" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_18" type="sphere" size="0.0509" pos="-0.0091 0.0076 -0.1862" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_19" type="sphere" size="0.0418" pos="-0.0182 -0.0636 -0.0426" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_20" type="sphere" size="0.0423" pos="-0.0177 -0.0246 -0.0716" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_21" type="sphere" size="0.05" pos="-0.01 -0.0033 -0.1649" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_22" type="sphere" size="0.0531" pos="-0.0069 0.0794 0.0345" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_23" type="sphere" size="0.0489" pos="-0.0111 -0.0559 0.0504" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_24" type="sphere" size="0.0526" pos="-0.0074 0.024 0.0193" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_25" type="sphere" size="0.05" pos="-0.01 0.1334 0.1516" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_26" type="sphere" size="0.0497" pos="-0.0103 -0.1318 0.1812" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_27" type="sphere" size="0.0443" pos="-0.0157 0.1479 0.1969" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_28" type="sphere" size="0.0403" pos="-0.0197 -0.0343 0.3069" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_29" type="sphere" size="0.0418" pos="-0.0182 -0.0115 0.2418" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_30" type="sphere" size="0.0419" pos="-0.0181 -0.1323 0.3199" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_31" type="sphere" size="0.0531" pos="-0.0069 -0.0757 0.4008" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_32" type="sphere" size="0.0482" pos="-0.0118 -0.1258 0.4084" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_33" type="sphere" size="0.053" pos="-0.007 0.115 0.4565" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_34" type="sphere" size="0.0454" pos="-0.0146 -0.0665 0.534" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_35" type="sphere" size="0.0423" pos="-0.0177 0.1153 0.6045" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_36" type="sphere" size="0.0435" pos="-0.0165 -0.0971 0.5102" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_37" type="sphere" size="0.0439" pos="-0.0161 -0.0045 0.6866" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_38" type="sphere" size="0.0455" pos="-0.0145 -0.1488 0.6645" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_39" type="sphere" size="0.0504" pos="-0.0096 0.0199 0.7339" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_40" type="sphere" size="0.0501" pos="-0.0099 0.0046 0.8203" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_41" type="sphere" size="0.0517" pos="-0.0083 -0.1338 0.8569" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_42" type="sphere" size="0.0459" pos="-0.0141 0.1124 0.8437" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_43" type="sphere" size="0.0495" pos="-0.0105 -0.0303 0.8835" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_44" type="sphere" size="0.0431" pos="-0.0169 -0.1313 0.8788" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_45" type="sphere" size="0.0408" pos="-0.0192 -0.1013 0.9142" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_46" type="sphere" size="0.0415" pos="-0.0185 -0.1499 1.0197" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="hold_47" type="sphere" size="0.0531" pos="-0.0069 -0.0409 1.0033" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="hold_48" type="sphere" size="0.0438" pos="-0.0162 0.0342 1.0193" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="hold_49" type="sphere" size="0.0418" pos="-0.0182 -0.0458 1.1773" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="hold_50" type="sphere" size="0.047" pos="-0.013 0.1047 1.2591" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="hold_51" type="sphere" size="0.0415" pos="-0.0185 -0.0048 1.1412" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="deco_52" type="sphere" size="0.0504" pos="-0.0096 0.7072 0.0572" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="deco_53" type="sphere" size="0.0454" pos="-0.0146 -0.4129 1.004" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="deco_54" type="sphere" size="0.0496" pos="-0.0104 -0.717 -0.3038" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="deco_55" type="sphere" size="0.0455" pos="-0.0145 -0.6829 -0.3778" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="deco_56" type="sphere" size="0.0481" pos="-0.0119 -0.4956 -0.4544" material="rock_blue" contype="0" conaffinity="0"/>
+      <geom name="deco_57" type="sphere" size="0.0518" pos="-0.0082 0.65 0.3265" material="rock_yellow" contype="0" conaffinity="0"/>
+      <geom name="deco_58" type="sphere" size="0.0511" pos="-0.0089 -0.7433 0.7367" material="rock_green" contype="0" conaffinity="0"/>
+      <geom name="deco_59" type="sphere" size="0.051" pos="-0.009 -0.41 0.0856" material="rock_purple" contype="0" conaffinity="0"/>
+      <geom name="deco_60" type="sphere" size="0.0429" pos="-0.0171 -0.7346 0.0445" material="rock_red" contype="0" conaffinity="0"/>
+      <geom name="deco_61" type="sphere" size="0.0548" pos="-0.0052 0.546 0.974" material="rock_blue" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- ═══════════════════════════════════════════
+         ROBOT  –  body plate PARALLEL to the wall.
+         Flat back faces the camera (-X); all four
+         legs reach out toward the wall (+X).
+         ═══════════════════════════════════════════ -->
+    <body name="base" pos="0.07 0 0.22">
+      <!-- freejoint so we can kinematically set pos each step -->
+      <freejoint name="root"/>
+
+      <!-- Main copper PCB plate (thin in X → flat face parallel to wall) -->
+      <geom name="body_plate" type="box" size="0.010 0.075 0.105"
+            material="copper_pcb" mass="0.7"/>
+      <!-- Dark border frame on the back face -->
+      <geom name="border_top"    type="box" size="0.011 0.078 0.004" pos="0 0  0.107" material="dark_border" mass="0.02"/>
+      <geom name="border_bottom" type="box" size="0.011 0.078 0.004" pos="0 0 -0.107" material="dark_border" mass="0.02"/>
+      <geom name="border_left"   type="box" size="0.011 0.004 0.105" pos="0  0.078 0" material="dark_border" mass="0.02"/>
+      <geom name="border_right"  type="box" size="0.011 0.004 0.105" pos="0 -0.078 0" material="dark_border" mass="0.02"/>
+      <!-- Green circuit board on the back -->
+      <geom name="circuit"       type="box" size="0.008 0.050 0.070" pos="-0.011 0 0.010" material="green_board" mass="0.1"/>
+      <!-- Black controller box on the back -->
+      <geom name="controller"    type="box" size="0.006 0.020 0.025" pos="-0.013 0 -0.060" material="black_servo" mass="0.1"/>
+
+      <!-- ─── FRONT-LEFT LEG  (top-left corner) ─── -->
+      <body name="FL_hip" pos="0.010 0.060 0.085">
+        <joint name="FL_pitch" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+        <geom  name="FL_hip_g" type="box" size="0.012 0.008 0.008" material="black_servo" mass="0.06"/>
+        <body name="FL_shoulder" pos="0.060 0 0">
+          <joint name="FL_yaw"  type="hinge" axis="0 0 1" range="-1.4 1.4" damping="0.2"/>
+          <geom  name="FL_sh_g" type="capsule" size="0.007" fromto="0 0 0 0.090 0 0" material="silver_alum" mass="0.04"/>
+          <body name="FL_knee_b" pos="0.090 0 0">
+            <joint name="FL_knee" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+            <geom  name="FL_lo_g" type="capsule" size="0.006" fromto="0 0 0 0.100 0 0" material="silver_alum" mass="0.04"/>
+            <body name="FL_foot" pos="0.110 0 0">
+              <geom name="FL_pad" type="box" size="0.012 0.022 0.022"
+                    material="red_pad" mass="0.03" friction="3.0 0.005 0.0001"
+                    contype="1" conaffinity="1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ─── FRONT-RIGHT LEG  (top-right corner) ─── -->
+      <body name="FR_hip" pos="0.010 -0.060 0.085">
+        <joint name="FR_pitch" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+        <geom  name="FR_hip_g" type="box" size="0.012 0.008 0.008" material="black_servo" mass="0.06"/>
+        <body name="FR_shoulder" pos="0.060 0 0">
+          <joint name="FR_yaw"  type="hinge" axis="0 0 1" range="-1.4 1.4" damping="0.2"/>
+          <geom  name="FR_sh_g" type="capsule" size="0.007" fromto="0 0 0 0.090 0 0" material="silver_alum" mass="0.04"/>
+          <body name="FR_knee_b" pos="0.090 0 0">
+            <joint name="FR_knee" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+            <geom  name="FR_lo_g" type="capsule" size="0.006" fromto="0 0 0 0.100 0 0" material="silver_alum" mass="0.04"/>
+            <body name="FR_foot" pos="0.110 0 0">
+              <geom name="FR_pad" type="box" size="0.012 0.022 0.022"
+                    material="red_pad" mass="0.03" friction="3.0 0.005 0.0001"
+                    contype="1" conaffinity="1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ─── REAR-LEFT LEG  (bottom-left corner) ─── -->
+      <body name="RL_hip" pos="0.010 0.060 -0.085">
+        <joint name="RL_pitch" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+        <geom  name="RL_hip_g" type="box" size="0.012 0.008 0.008" material="black_servo" mass="0.06"/>
+        <body name="RL_shoulder" pos="0.060 0 0">
+          <joint name="RL_yaw"  type="hinge" axis="0 0 1" range="-1.4 1.4" damping="0.2"/>
+          <geom  name="RL_sh_g" type="capsule" size="0.007" fromto="0 0 0 0.090 0 0" material="silver_alum" mass="0.04"/>
+          <body name="RL_knee_b" pos="0.090 0 0">
+            <joint name="RL_knee" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+            <geom  name="RL_lo_g" type="capsule" size="0.006" fromto="0 0 0 0.100 0 0" material="silver_alum" mass="0.04"/>
+            <body name="RL_foot" pos="0.110 0 0">
+              <geom name="RL_pad" type="box" size="0.012 0.022 0.022"
+                    material="red_pad" mass="0.03" friction="3.0 0.005 0.0001"
+                    contype="1" conaffinity="1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ─── REAR-RIGHT LEG  (bottom-right corner) ─── -->
+      <body name="RR_hip" pos="0.010 -0.060 -0.085">
+        <joint name="RR_pitch" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+        <geom  name="RR_hip_g" type="box" size="0.012 0.008 0.008" material="black_servo" mass="0.06"/>
+        <body name="RR_shoulder" pos="0.060 0 0">
+          <joint name="RR_yaw"  type="hinge" axis="0 0 1" range="-1.4 1.4" damping="0.2"/>
+          <geom  name="RR_sh_g" type="capsule" size="0.007" fromto="0 0 0 0.090 0 0" material="silver_alum" mass="0.04"/>
+          <body name="RR_knee_b" pos="0.090 0 0">
+            <joint name="RR_knee" type="hinge" axis="0 1 0" range="-1.7 1.7" damping="0.2"/>
+            <geom  name="RR_lo_g" type="capsule" size="0.006" fromto="0 0 0 0.100 0 0" material="silver_alum" mass="0.04"/>
+            <body name="RR_foot" pos="0.110 0 0">
+              <geom name="RR_pad" type="box" size="0.012 0.022 0.022"
+                    material="red_pad" mass="0.03" friction="3.0 0.005 0.0001"
+                    contype="1" conaffinity="1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body><!-- /base -->
+  </worldbody>
+
+  <!-- ── Actuators (position servos → PD controller inside MuJoCo) ──
+       ctrl order MUST match ACT_IDX in the Python file:
+       FL(yaw,pitch,knee)=0,1,2  FR=3,4,5  RL=6,7,8  RR=9,10,11 -->
+  <actuator>
+    <!-- FL -->
+    <position name="FL_yaw_act"   joint="FL_yaw"   kp="25" forcerange="-30 30"/>
+    <position name="FL_pitch_act" joint="FL_pitch" kp="25" forcerange="-30 30"/>
+    <position name="FL_knee_act"  joint="FL_knee"  kp="25" forcerange="-30 30"/>
+    <!-- FR -->
+    <position name="FR_yaw_act"   joint="FR_yaw"   kp="25" forcerange="-30 30"/>
+    <position name="FR_pitch_act" joint="FR_pitch" kp="25" forcerange="-30 30"/>
+    <position name="FR_knee_act"  joint="FR_knee"  kp="25" forcerange="-30 30"/>
+    <!-- RL -->
+    <position name="RL_yaw_act"   joint="RL_yaw"   kp="25" forcerange="-30 30"/>
+    <position name="RL_pitch_act" joint="RL_pitch" kp="25" forcerange="-30 30"/>
+    <position name="RL_knee_act"  joint="RL_knee"  kp="25" forcerange="-30 30"/>
+    <!-- RR -->
+    <position name="RR_yaw_act"   joint="RR_yaw"   kp="25" forcerange="-30 30"/>
+    <position name="RR_pitch_act" joint="RR_pitch" kp="25" forcerange="-30 30"/>
+    <position name="RR_knee_act"  joint="RR_knee"  kp="25" forcerange="-30 30"/>
+  </actuator>
+
+</mujoco>
